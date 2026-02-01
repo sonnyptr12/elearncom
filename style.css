@@ -1,0 +1,86 @@
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: #1e73be;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar .logo { font-weight: 600; font-size: 20px; }
+.navbar .nav-list { list-style: none; display: flex; gap: 20px; }
+.navbar .nav-list li a { text-decoration: none; color: white; font-weight: 500; transition: color 0.3s; }
+.navbar .nav-list li a:hover { color: #ffd700; }
+.menu-toggle { display: none; font-size: 28px; cursor: pointer; }
+
+/* Hero Section */
+.hero {
+  padding: 100px 30px;
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  text-align: center;
+  color: white;
+}
+.hero h1 { font-size: 48px; margin-bottom: 15px; }
+.hero p { font-size: 20px; margin-bottom: 30px; }
+.hero .btn {
+  text-decoration: none;
+  color: #1e73be;
+  background: white;
+  padding: 12px 30px;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+.hero .btn:hover { background: #f0f0f0; }
+
+/* Sections */
+section { padding: 80px 30px; }
+.about .content, .skills .grid, .portfolio .grid { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; justify-content: center; }
+.about img { width: 200px; border-radius: 10px; }
+.project, .skill { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); width: 300px; text-align: center; }
+.project img { width: 100%; border-radius: 10px; }
+
+/* Footer */
+footer { background: #1e73be; color: white; text-align: center; padding: 20px; }
+
+/* Floating Buttons */
+.floating-buttons { position: fixed; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 15px; }
+.float-btn {
+  width: 50px; height: 50px;
+  background: #1e73be;
+  color: white; font-size: 24px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s, background 0.3s;
+}
+.float-btn:hover { transform: translateY(-5px); background: #0073e6; }
+
+/* Specific colors */
+.float-btn.whatsapp { background: #25D366; }
+.float-btn.instagram { background: #E1306C; }
+.float-btn.email { background: #0072c6; }
+
+/* Responsive Navbar */
+@media screen and (max-width:768px){
+  .nav-list { 
+    position: absolute; top: 60px; left: -100%; width: 100%; flex-direction: column; background-color: #1e73be; transition: 0.3s; 
+  }
+  .nav-list.active { left: 0; }
+  .menu-toggle { display: block; }
+  .nav-list li { margin: 15px 0; text-align: center; }
+}
